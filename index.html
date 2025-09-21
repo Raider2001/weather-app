@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dave's Weather App | Real-Time Weather Dashboard</title>
+    <meta name="description" content="Modern weather app with real-time data, 5-day forecasts, and beautiful animations">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+</head>
+<body>
+    <div class="weather-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="weather-icon">🌤️</span>
+                    WeatherPro
+                </h1>
+                <p class="app-subtitle">Real-time weather insights at your fingertips</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <form class="search-form" id="searchForm">
+                    <div class="search-input-group">
+                        <input 
+                            type="text" 
+                            id="cityInput" 
+                            placeholder="Search for a city... (e.g., New York, Tokyo, London)"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="search-btn" id="searchBtn">
+                            <span class="search-icon">🔍</span>
+                            <span class="btn-text">Search</span>
+                        </button>
+                    </div>
+                    <button type="button" class="location-btn" id="locationBtn">
+                        <span class="location-icon">📍</span>
+                        <span class="btn-text">Use My Location</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div class="loading-container hidden" id="loadingContainer">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Fetching weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-container hidden" id="errorContainer">
+            <div class="error-content">
+                <span class="error-icon">⚠️</span>
+                <h3 class="error-title">Oops! Something went wrong</h3>
+                <p class="error-message" id="errorMessage">Please try again</p>
+                <button class="retry-btn" id="retryBtn">Try Again</button>
+            </div>
+        </div>
+
+        <!-- Main Weather Content -->
+        <main class="weather-content hidden" id="weatherContent">
+            <!-- Current Weather Section -->
+            <section class="current-weather-section">
+                <div class="current-weather-card">
+                    <div class="current-weather-header">
+                        <div class="location-info">
+                            <h2 class="city-name" id="cityName">Loading...</h2>
+                            <p class="country-name" id="countryName">Loading...</p>
+                            <p class="current-time" id="currentTime">Loading...</p>
+                        </div>
+                        <div class="weather-icon-large" id="weatherIconLarge">
+                            🌤️
+                        </div>
+                    </div>
+                    
+                    <div class="current-weather-main">
+                        <div class="temperature-display">
+                            <span class="temperature-value" id="temperatureValue">--</span>
+                            <span class="temperature-unit">°C</span>
+                            <button class="unit-toggle" id="unitToggle" title="Toggle °C/°F">°F</button>
+                        </div>
+                        <div class="weather-description">
+                            <p class="weather-main" id="weatherMain">Loading...</p>
+                            <p class="weather-desc" id="weatherDescription">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feels-like">
+                        <span>Feels like </span>
+                        <span id="feelsLike">--°</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weather Details Grid -->
+            <section class="weather-details-section">
+                <div class="weather-details-grid">
+                    <div class="detail-card">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-content">
+                            <h3 class="detail-label">Wind</h3>
+                            <p class="detail-value" id="windSpeed">-- km/h</p>
+                            <p class="detail-sub" id="windDirection">--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-content">
+                            <h3 class="detail-label">Humidity</h3>
+                            <p class="detail-value" id="humidity">--%</p>
+                            <p class="detail-sub">Comfort level</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">👁️</div>
+                        <div class="detail-content">
+                            <h3 class="detail-label">Visibility</h3>
+                            <p class="detail-value" id="visibility">-- km</p>
+                            <p class="detail-sub">Clear view</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌡️</div>
+                        <div class="detail-content">
+                            <h3 class="detail-label">Pressure</h3>
+                            <p class="detail-value" id="pressure">-- hPa</p>
+                            <p class="detail-sub">Atmospheric</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌅</div>
+                        <div class="detail-content">
+                            <h3 class="detail-label">Sunrise</h3>
+                            <p class="detail-value" id="sunrise">--:--</p>
+                            <p class="detail-sub">Today</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌇</div>
+                        <div class="detail-content">
+                            <h3 class="detail-label">Sunset</h3>
+                            <p class="detail-value" id="sunset">--:--</p>
+                            <p class="detail-sub">Today</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast Section -->
+            <section class="forecast-section">
+                <h2 class="forecast-title">5-Day Forecast</h2>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards will be dynamically generated here -->
+                </div>
+            </section>
+
+            <!-- Hourly Forecast Section -->
+            <section class="hourly-section">
+                <h2 class="hourly-title">Hourly Forecast</h2>
+                <div class="hourly-container" id="hourlyContainer">
+                    <!-- Hourly forecast will be dynamically generated here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Recently Searched Cities -->
+        <section class="recent-cities-section" id="recentCitiesSection">
+            <h2 class="recent-title">Recently Searched</h2>
+            <div class="recent-cities-container" id="recentCitiesContainer">
+                <!-- Recent cities will be dynamically generated here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>&copy; 2025 Dave's Weather App | Powered by OpenWeatherMap API</p>
+                <p class="footer-note">Built with ❤️ and modern JavaScript</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Background overlay for dynamic weather effects -->
+    <div class="weather-background" id="weatherBackground"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
