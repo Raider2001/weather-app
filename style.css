@@ -118,6 +118,22 @@ body {
     align-items: center;
     justify-content: center;
     gap: var(--spacing-md);
+    position: relative;
+}
+
+.demo-badge {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: absolute;
+    top: -10px;
+    right: -40px;
+    animation: pulse 2s infinite;
+    box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
 }
 
 .weather-icon {
@@ -758,5 +774,17 @@ body {
     
     .forecast-container, .hourly-container {
         grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
     }
 }

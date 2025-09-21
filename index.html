@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dave's Weather App | Real-Time Weather Dashboard</title>
-    <meta name="description" content="Modern weather app with real-time data, 5-day forecasts, and beautiful animations">
+    <meta name="description"
+        content="Modern weather app with real-time data, 5-day forecasts, and beautiful animations">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
 </head>
+
 <body>
     <div class="weather-container">
         <!-- Header Section -->
@@ -19,6 +25,7 @@
                 <h1 class="app-title">
                     <span class="weather-icon">🌤️</span>
                     WeatherPro
+                    <span class="demo-badge">DEMO</span>
                 </h1>
                 <p class="app-subtitle">Real-time weather insights at your fingertips</p>
             </div>
@@ -29,13 +36,9 @@
             <div class="search-container">
                 <form class="search-form" id="searchForm">
                     <div class="search-input-group">
-                        <input 
-                            type="text" 
-                            id="cityInput" 
-                            placeholder="Search for a city... (e.g., New York, Tokyo, London)"
-                            autocomplete="off"
-                            required
-                        >
+                        <input type="text" id="cityInput"
+                            placeholder="Search for a city... (e.g., New York, Tokyo, London)" autocomplete="off"
+                            required>
                         <button type="submit" class="search-btn" id="searchBtn">
                             <span class="search-icon">🔍</span>
                             <span class="btn-text">Search</span>
@@ -80,7 +83,7 @@
                             🌤️
                         </div>
                     </div>
-                    
+
                     <div class="current-weather-main">
                         <div class="temperature-display">
                             <span class="temperature-value" id="temperatureValue">--</span>
@@ -92,7 +95,7 @@
                             <p class="weather-desc" id="weatherDescription">Loading...</p>
                         </div>
                     </div>
-                    
+
                     <div class="feels-like">
                         <span>Feels like </span>
                         <span id="feelsLike">--°</span>
@@ -111,7 +114,7 @@
                             <p class="detail-sub" id="windDirection">--</p>
                         </div>
                     </div>
-                    
+
                     <div class="detail-card">
                         <div class="detail-icon">💧</div>
                         <div class="detail-content">
@@ -120,7 +123,7 @@
                             <p class="detail-sub">Comfort level</p>
                         </div>
                     </div>
-                    
+
                     <div class="detail-card">
                         <div class="detail-icon">👁️</div>
                         <div class="detail-content">
@@ -129,7 +132,7 @@
                             <p class="detail-sub">Clear view</p>
                         </div>
                     </div>
-                    
+
                     <div class="detail-card">
                         <div class="detail-icon">🌡️</div>
                         <div class="detail-content">
@@ -138,7 +141,7 @@
                             <p class="detail-sub">Atmospheric</p>
                         </div>
                     </div>
-                    
+
                     <div class="detail-card">
                         <div class="detail-icon">🌅</div>
                         <div class="detail-content">
@@ -147,7 +150,7 @@
                             <p class="detail-sub">Today</p>
                         </div>
                     </div>
-                    
+
                     <div class="detail-card">
                         <div class="detail-icon">🌇</div>
                         <div class="detail-content">
@@ -198,4 +201,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
